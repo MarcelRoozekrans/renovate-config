@@ -20,7 +20,11 @@
       "automerge": true
     },
     {
-      "description": "Postgres server majors, pgvector included, never merge on their own: the new major cannot start on the old data directory, so each one needs a manual dump and restore or pg_upgrade. Renovate opens the PR only after it is approved in the Dependency Dashboard. Minor and patch updates are unaffected.",
+      "description": "Postgres server majors, pgvector included, in repos that deploy a data folder (the docker-* stacks and homelab-gitops) never merge on their own: the new major cannot start on the old data directory, so each one needs a manual dump and restore or pg_upgrade. There Renovate opens the PR only after it is approved in the Dependency Dashboard. In the library repos postgres only runs in tests and samples, so this rule does not apply there. Minor and patch updates are unaffected.",
+      "matchRepositories": [
+        "MarcelRoozekrans/docker-*",
+        "MarcelRoozekrans/homelab-gitops"
+      ],
       "matchDatasources": [
         "docker"
       ],
