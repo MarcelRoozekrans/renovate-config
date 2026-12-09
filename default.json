@@ -20,6 +20,21 @@
       "automerge": true
     },
     {
+      "description": "Postgres server majors, pgvector included, never merge on their own: the new major cannot start on the old data directory, so each one needs a manual dump and restore or pg_upgrade. Renovate opens the PR only after it is approved in the Dependency Dashboard. Minor and patch updates are unaffected.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/(^|/)postgres(ql)?$/",
+        "pgvector/pgvector"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
       "matchManagers": [
         "nuget"
       ],
