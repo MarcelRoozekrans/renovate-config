@@ -247,7 +247,8 @@
         "MarcelRoozekrans/Owasp.Analyzers",
         "MarcelRoozekrans/Rag.NET",
         "MarcelRoozekrans/SSH.NET.Fork.Abstractions",
-        "MarcelRoozekrans/System.Reflection.Abstractions"
+        "MarcelRoozekrans/System.Reflection.Abstractions",
+        "MarcelRoozekrans/Thalos.NET"
       ]
     },
     {
@@ -286,7 +287,8 @@
         "MarcelRoozekrans/Owasp.Analyzers",
         "MarcelRoozekrans/Rag.NET",
         "MarcelRoozekrans/SSH.NET.Fork.Abstractions",
-        "MarcelRoozekrans/System.Reflection.Abstractions"
+        "MarcelRoozekrans/System.Reflection.Abstractions",
+        "MarcelRoozekrans/Thalos.NET"
       ]
     }
   ],
