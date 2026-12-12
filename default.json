@@ -204,6 +204,43 @@
       ],
       "groupName": "ci-baseline",
       "pinDigests": false
+    },
+    {
+      "description": [
+        "Per-TFM split for libraries, decided 2026-12-12. A library that targets net10.0 and net11.0",
+        "references the .NET runtime-train packages once per target framework: 10.0.x for net10.0 and",
+        "11.0.x for net11.0. The 11.x packages restore on net10.0 too, so the cap is not about",
+        "compatibility: a library that references 11.x on net10.0 pushes every .NET 10 consumer onto",
+        "the 11.x Microsoft.Extensions and System packages. Renovate does not read the Condition",
+        "attribute, so without this rule it offers to move the net10.0 reference to 11.x as well.",
+        "",
+        "The cap applies only to references whose current version is 10.x, so patches keep flowing",
+        "to them and the net11.0 references move freely. Matched by source repository rather than",
+        "name: Microsoft.Extensions.AI, Http.Resilience and the other dotnet/extensions packages",
+        "version on their own and are not capped. Apps, demos and templates are not libraries and",
+        "take 11.x everywhere, so they are left out."
+      ],
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchSourceUrls": [
+        "https://github.com/dotnet/runtime",
+        "https://github.com/dotnet/aspnetcore",
+        "https://github.com/dotnet/efcore"
+      ],
+      "matchCurrentVersion": "/^10\\./",
+      "allowedVersions": "<11",
+      "matchRepositories": [
+        "MarcelRoozekrans/AdoNet.Async",
+        "MarcelRoozekrans/AI.Sentinel",
+        "MarcelRoozekrans/MailPeek",
+        "MarcelRoozekrans/Minos.NET",
+        "MarcelRoozekrans/Mnemosyne.NET",
+        "MarcelRoozekrans/Owasp.Analyzers",
+        "MarcelRoozekrans/Rag.NET",
+        "MarcelRoozekrans/SSH.NET.Fork.Abstractions",
+        "MarcelRoozekrans/System.Reflection.Abstractions"
+      ]
     }
   ],
   "description": [
