@@ -217,8 +217,11 @@
         "The cap applies only to references whose current version is 10.x, so patches keep flowing",
         "to them and the net11.0 references move freely. Matched by source repository rather than",
         "name: Microsoft.Extensions.AI, Http.Resilience and the other dotnet/extensions packages",
-        "version on their own and are not capped. Apps, demos and templates are not libraries and",
-        "take 11.x everywhere, so they are left out."
+        "version on their own and are not capped. Since .NET 10 the runtime-train nuspecs name",
+        "github.com/dotnet/dotnet, the virtual monolithic repository, so that URL is listed too.",
+        "The policy is per repository: library repositories are capped as a whole, including the",
+        "sample and demo projects inside them. App and template repositories take 11.x everywhere,",
+        "so they are left out."
       ],
       "matchDatasources": [
         "nuget"
@@ -226,7 +229,8 @@
       "matchSourceUrls": [
         "https://github.com/dotnet/runtime",
         "https://github.com/dotnet/aspnetcore",
-        "https://github.com/dotnet/efcore"
+        "https://github.com/dotnet/efcore",
+        "https://github.com/dotnet/dotnet"
       ],
       "matchCurrentVersion": "/^10\\./",
       "allowedVersions": "<11",
