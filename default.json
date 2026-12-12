@@ -258,13 +258,18 @@
         "net10.0, and Microsoft.Extensions.Caching.Hybrid 11.1.0 on the 11.0.x Caching, Logging and",
         "Options packages. Either one on a net10.0 reference undoes the split, so their 10.x",
         "references stay on 10.x. Microsoft.Extensions.AI.Abstractions and .OpenAI have no such",
-        "dependency and are not capped. Keep matchRepositories in step with the rule above."
+        "dependency, but they ship with Microsoft.Extensions.AI as one family and Renovate groups them,",
+        "so their 10.x references stay with it. A repository that has already moved a family member to",
+        "11.x on net10.0 (Minos.NET, Abstractions) is not matched. Keep matchRepositories in step with",
+        "the rule above."
       ],
       "matchDatasources": [
         "nuget"
       ],
       "matchPackageNames": [
         "Microsoft.Extensions.AI",
+        "Microsoft.Extensions.AI.Abstractions",
+        "Microsoft.Extensions.AI.OpenAI",
         "Microsoft.Extensions.Caching.Hybrid"
       ],
       "matchCurrentVersion": "/^10\\./",
