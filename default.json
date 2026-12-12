@@ -13,9 +13,11 @@
       "Weekly lock file refresh (Renovate's default schedule, before 4am on Monday), auto-merged when green.",
       "Without it, transitive npm dependencies in docs sites and tooling only moved when a direct dependency",
       "was bumped; on 2026-12-12 thirteen repositories carried 3 to 100 open Dependabot alerts each from",
-      "stale package-lock.json files. A refresh changes no dependency ranges, only resolved versions, so it",
-      "stays within each range's major as long as no manifest uses a range that admits a new major (*, latest,",
-      ">=, ||, 1.x-style). None did on 2026-12-12; do not add one, or this auto-merge can move a major."
+      "stale package-lock.json files. A refresh changes no manifest range: direct dependencies stay within",
+      "theirs, and a transitive dependency moves only as far as its parents' ranges allow, which can include a",
+      "new major when a parent's in-range release raises its own range. The required checks are the gate, as",
+      "for a minor bump that does the same. No package.json in either org uses a range that admits a new",
+      "major (*, latest, >=, ||, 1.x-style) as of 2026-12-12; keep it that way."
     ],
     "enabled": true,
     "automerge": true
