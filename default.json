@@ -216,9 +216,10 @@
         "",
         "The cap applies only to references whose current version is 10.x, so patches keep flowing",
         "to them and the net11.0 references move freely. Matched by source repository rather than",
-        "name: Microsoft.Extensions.AI, Http.Resilience and the other dotnet/extensions packages",
-        "version on their own and are not capped. Since .NET 10 the runtime-train nuspecs name",
-        "github.com/dotnet/dotnet, the virtual monolithic repository, so that URL is listed too.",
+        "name. Since .NET 10 the runtime-train nuspecs name github.com/dotnet/dotnet, the virtual",
+        "monolithic repository, so that URL is listed too. The dotnet/extensions packages version on",
+        "their own and are not matched here; the next rule caps the two of them that pull the 11.x",
+        "runtime-train packages into net10.0.",
         "The policy is per repository: library repositories are capped as a whole, including the",
         "sample and demo projects inside them. App and template repositories take 11.x everywhere,",
         "so they are left out."
@@ -237,6 +238,48 @@
       "matchRepositories": [
         "MarcelRoozekrans/AdoNet.Async",
         "MarcelRoozekrans/AI.Sentinel",
+        "MarcelRoozekrans/Ariadne.NET",
+        "MarcelRoozekrans/BlazorNative",
+        "MarcelRoozekrans/MagicLink.NET",
+        "MarcelRoozekrans/MailPeek",
+        "MarcelRoozekrans/Minos.NET",
+        "MarcelRoozekrans/Mnemosyne.NET",
+        "MarcelRoozekrans/Owasp.Analyzers",
+        "MarcelRoozekrans/Rag.NET",
+        "MarcelRoozekrans/SSH.NET.Fork.Abstractions",
+        "MarcelRoozekrans/System.Reflection.Abstractions"
+      ]
+    },
+    {
+      "description": [
+        "Companion to the per-TFM rule above, same repositories. Most dotnet/extensions 11.x packages",
+        "keep net10.0 on their own dependency line, but Microsoft.Extensions.AI 11.1.0 depends on the",
+        "11.0.x Caching, DependencyInjection and Logging abstractions and System.Numerics.Tensors on",
+        "net10.0, and Microsoft.Extensions.Caching.Hybrid 11.1.0 on the 11.0.x Caching, Logging and",
+        "Options packages. Either one on a net10.0 reference undoes the split, so their 10.x",
+        "references stay on 10.x. Microsoft.Extensions.AI.Abstractions and .OpenAI have no such",
+        "dependency, but they ship with Microsoft.Extensions.AI as one family and Renovate groups them,",
+        "so their 10.x references stay with it. A repository that has already moved a family member to",
+        "11.x on net10.0 (Minos.NET, Abstractions) is not matched. Keep matchRepositories in step with",
+        "the rule above."
+      ],
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "Microsoft.Extensions.AI",
+        "Microsoft.Extensions.AI.Abstractions",
+        "Microsoft.Extensions.AI.OpenAI",
+        "Microsoft.Extensions.Caching.Hybrid"
+      ],
+      "matchCurrentVersion": "/^10\\./",
+      "allowedVersions": "<11",
+      "matchRepositories": [
+        "MarcelRoozekrans/AdoNet.Async",
+        "MarcelRoozekrans/AI.Sentinel",
+        "MarcelRoozekrans/Ariadne.NET",
+        "MarcelRoozekrans/BlazorNative",
+        "MarcelRoozekrans/MagicLink.NET",
         "MarcelRoozekrans/MailPeek",
         "MarcelRoozekrans/Minos.NET",
         "MarcelRoozekrans/Mnemosyne.NET",
